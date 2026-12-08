@@ -44,11 +44,11 @@ architecture top_arch of top is
 
 component FlipFlop 
    Port ( D : in  STD_LOGIC_VECTOR (7 downto 0);
-           Q : out  STD_LOGIC_VECTOR (7 downto 0);
-           clk : in  STD_LOGIC;
-           reset : in  STD_LOGIC;
-           en : in  STD_LOGIC
-			  );
+          Q : out  STD_LOGIC_VECTOR (7 downto 0);
+          clk : in  STD_LOGIC;
+          reset : in  STD_LOGIC;
+          en : in  STD_LOGIC
+		  );
 end component;
 
 signal temp :STD_LOGIC_VECTOR (7 downto 0);
