@@ -1,6 +1,6 @@
 Vivado Simulator v2021.2
 Copyright 1986-1999, 2001-2021 Xilinx, Inc. All Rights Reserved.
-Running: C:/Xilinx/Vivado/2021.2/bin/unwrapped/win64.o/xelab.exe --incr --debug typical --relax --mt 2 -L xil_defaultlib -L secureip --snapshot tb_add_pixels_behav xil_defaultlib.tb_add_pixels -log elaborate.log 
+Running: C:/Xilinx/Vivado/2021.2/bin/unwrapped/win64.o/xelab.exe --incr --debug typical --relax --mt 2 -L xil_defaultlib -L secureip --snapshot tb_filtre_moyenneur_behav xil_defaultlib.tb_filtre_moyenneur -log elaborate.log 
 Using 2 slave threads.
 Starting static elaboration
 Completed static elaboration
@@ -10,8 +10,8 @@ Time Resolution for simulation is 1ps
 Compiling package std.standard
 Compiling package std.textio
 Compiling package ieee.std_logic_1164
-Compiling package ieee.std_logic_arith
-Compiling package ieee.std_logic_unsigned
-Compiling architecture add_pixels_arch of entity xil_defaultlib.add_pixels [add_pixels_default]
-Compiling architecture behavioral of entity xil_defaultlib.tb_add_pixels
-Built simulation snapshot tb_add_pixels_behav
+Compiling package ieee.std_logic_textio
+Compiling package ieee.numeric_std
+Compiling architecture behavorial of entity xil_defaultlib.filtre_moyenneur [filtre_moyenneur_default]
+Compiling architecture behavioral of entity xil_defaultlib.tb_filtre_moyenneur
+Built simulation snapshot tb_filtre_moyenneur_behav

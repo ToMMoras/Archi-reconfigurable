@@ -1,4 +1,4 @@
-data = load('Lena128x128g_8bits_r.dat');
+data = load('Lena_filtre.dat');
 
 w = 128;
 h = 128;

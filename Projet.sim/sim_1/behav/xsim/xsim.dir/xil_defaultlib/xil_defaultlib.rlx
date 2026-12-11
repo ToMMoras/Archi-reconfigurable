@@ -3,8 +3,13 @@
 Oct 19 2021
 03:16:22
 C:/Users/tm153597/Projet/Archi-reconfigurable/Projet.srcs/sim_1/new/tb_add_pixels.vhd,1796745475,vhdl,,,,tb_add_pixels,,,,,,,,
+C:/Users/tm153597/Projet/Archi-reconfigurable/Projet.srcs/sim_1/new/tb_cache_5_pixels.vhd,1796994573,vhdl,,,,tb_cache_5_pixels,,,,,,,,
+C:/Users/tm153597/Projet/Archi-reconfigurable/Projet.srcs/sim_1/new/tb_cache_lena.vhd,1796997086,vhdl,,,,tb_cache_lena,,,,,,,,
+C:/Users/tm153597/Projet/Archi-reconfigurable/Projet.srcs/sim_1/new/tb_filtre_moyenneur.vhd,1797004314,vhdl,,,,tb_filtre_moyenneur,,,,,,,,
 C:/Users/tm153597/Projet/Archi-reconfigurable/Projet.srcs/sim_1/new/tb_top.vhd,1796743852,vhdl,,,,tb_top,,,,,,,,
 C:/Users/tm153597/Projet/Archi-reconfigurable/Projet.srcs/sources_1/new/FlipFlop.vhd,1796744006,vhdl,,,,flipflop,,,,,,,,
 C:/Users/tm153597/Projet/Archi-reconfigurable/Projet.srcs/sources_1/new/add_pixels.vhd,1796742201,vhdl,C:/Users/tm153597/Projet/Archi-reconfigurable/Projet.srcs/sim_1/new/tb_add_pixels.vhd,,,add_pixels,,,,,,,,
 C:/Users/tm153597/Projet/Archi-reconfigurable/Projet.srcs/sources_1/new/add_pixels_up.vhd,1796742201,vhdl,,,,add_pixels_pipeline,,,,,,,,
+C:/Users/tm153597/Projet/Archi-reconfigurable/Projet.srcs/sources_1/new/cache_5_pixels.vhd,1796994195,vhdl,C:/Users/tm153597/Projet/Archi-reconfigurable/Projet.srcs/sim_1/new/tb_cache_lena.vhd,,,cache_5_pixels,,,,,,,,
+C:/Users/tm153597/Projet/Archi-reconfigurable/Projet.srcs/sources_1/new/filtre_moyenneur.vhd,1797000090,vhdl,C:/Users/tm153597/Projet/Archi-reconfigurable/Projet.srcs/sim_1/new/tb_filtre_moyenneur.vhd,,,filtre_moyenneur,,,,,,,,
 C:/Users/tm153597/Projet/Archi-reconfigurable/Projet.srcs/sources_1/new/top.vhd,1796742737,vhdl,C:/Users/tm153597/Projet/Archi-reconfigurable/Projet.srcs/sim_1/new/tb_top.vhd,,,top,,,,,,,,
