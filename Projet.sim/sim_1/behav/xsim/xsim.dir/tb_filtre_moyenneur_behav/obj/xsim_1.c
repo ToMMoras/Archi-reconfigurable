@@ -69,8 +69,8 @@ void relocate(char *dp)
 	iki_relocate(dp, "xsim.dir/tb_filtre_moyenneur_behav/xsim.reloc",  (void **)funcTab, 7);
 	iki_vhdl_file_variable_register(dp + 5944);
 	iki_vhdl_file_variable_register(dp + 6000);
-	iki_vhdl_file_variable_register(dp + 8016);
-	iki_vhdl_file_variable_register(dp + 8056);
+	iki_vhdl_file_variable_register(dp + 7944);
+	iki_vhdl_file_variable_register(dp + 7984);
 
 
 	/*Populate the transaction function pointer field in the whole net structure */

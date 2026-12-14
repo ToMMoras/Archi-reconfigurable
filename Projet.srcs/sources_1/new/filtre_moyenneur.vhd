@@ -39,34 +39,49 @@ entity filtre_moyenneur is
         en : in  STD_LOGIC;
 
         pixel_in : in STD_LOGIC_VECTOR(7 downto 0);
-        
+
         pixel_out : out STD_LOGIC_VECTOR(7 downto 0);
         
+        coefficient_0 : in std_logic_vector (3 downto 0);
+        coefficient_1 : in std_logic_vector (3 downto 0);
+        coefficient_2 : in std_logic_vector (3 downto 0);
+        coefficient_3 : in std_logic_vector (3 downto 0);
+        
         valid_out : out std_logic
-    );
+        );
 
 end filtre_moyenneur;
 
 
 architecture behavorial of filtre_moyenneur is
-
-    type etat_type is (ATTENTE, REMPLISSAGE, CALCUL_1, CALCUL_2, SORTIE, DECALAGE, FIN);
+    
+    constant taille_pixel : integer := 7;
+    constant taille_apres_multiplieur : integer := 13;
+    constant taille_apres_premiere_somme : integer := 14;
+    constant taille_apres_deuxieme_somme : integer := 15;
+    
+    type etat_type is (ATTENTE, REMPLISSAGE, CALCUL_0, CALCUL_1, CALCUL_2, SORTIE, DECALAGE, FIN);
 
     signal etat_s : etat_type := ATTENTE;
 
-    signal p0_s, p1_s, p2_s, p3_s : STD_LOGIC_VECTOR(7 downto 0) := (others => '0');
+    signal p0_s, p1_s, p2_s, p3_s : STD_LOGIC_VECTOR(taille_pixel downto 0) := (others => '0');
 
     signal compteur_s : integer range 0 to 4 := 0;
-    
+
     signal compteur_fenetre_s : integer range 0 to 16381 := 0;
 
-    signal s1_s : unsigned(8 downto 0);
-    signal s2_s : unsigned(8 downto 0);
-    signal s3_s : unsigned(9 downto 0);
-    
-    signal pixel_resultat_s : STD_LOGIC_VECTOR(7 downto 0) := (others => '0');
+    signal s1_s : unsigned(taille_apres_premiere_somme downto 0);
+    signal s2_s : unsigned(taille_apres_premiere_somme downto 0);
+    signal s3_s : unsigned(taille_apres_deuxieme_somme downto 0);
+
+    signal pixel_resultat_s : STD_LOGIC_VECTOR(taille_pixel downto 0) := (others => '0');
     signal valid_s : STD_LOGIC := '0';
     
+    signal p0_xs : unsigned(taille_apres_multiplieur downto 0);
+    signal p1_xs : unsigned(taille_apres_multiplieur downto 0);
+    signal p2_xs : unsigned(taille_apres_multiplieur downto 0); 
+    signal p3_xs : unsigned(taille_apres_multiplieur downto 0);
+
 begin
 
     process(clk)
@@ -131,27 +146,35 @@ begin
 
                             end case;
                         end if;
+                        
+                    when CALCUL_0 =>
+                        p0_xs <= unsigned(p0_s) * unsigned(coefficient_1);
+                        p1_xs <= unsigned(p1_s) * unsigned(coefficient_1);
+                        p2_xs <= unsigned(p2_s) * unsigned(coefficient_2);
+                        p3_xs <= unsigned(p3_s) * unsigned(coefficient_3);
+                        
+                        -- Modifier la suite !! fin de séance ici, pour la suite, dans les sommes suivantes ne pas prendre p0_s mais bien p0_xs !!
 
                     when CALCUL_1 =>
 
-                        s1_s <= resize(unsigned(p0_s), 9)
-                              + resize(unsigned(p1_s), 9);
+                        s1_s <= resize(unsigned(p0_s), taille_apres_premiere_somme)
+ + resize(unsigned(p1_s), taille_apres_premiere_somme );
 
-                        s2_s <= resize(unsigned(p2_s), 9)
-                              + resize(unsigned(p3_s), 9);
+                        s2_s <= resize(unsigned(p2_s), taille_apres_premiere_somme)
+ + resize(unsigned(p3_s), taille_apres_premiere_somme);
 
                         etat_s <= CALCUL_2;
 
                     when CALCUL_2 =>
 
-                        s3_s <= resize(s1_s, 10)
-                              + resize(s2_s, 10);
+                        s3_s <= resize(s1_s, taille_apres_deuxieme_somme)
+ + resize(s2_s, taille_apres_deuxieme_somme );
 
                         etat_s <= SORTIE;
 
                     when SORTIE =>
 
-                        pixel_resultat_s <= STD_LOGIC_VECTOR(s3_s(9 downto 2));
+                        pixel_resultat_s <= STD_LOGIC_VECTOR(s3_s(taille_pixel downto 2));
                         valid_s <= '1';
 
                         compteur_fenetre_s <= compteur_fenetre_s + 1;

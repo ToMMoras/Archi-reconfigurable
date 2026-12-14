@@ -38,6 +38,20 @@ end tb_filtre_moyenneur;
 
 architecture Behavioral of tb_filtre_moyenneur is
 
+    component filtre_moyenneur -- lien entre les 2 fichiers 
+        Port (
+            clk : in  STD_LOGIC;
+            reset : in  STD_LOGIC;
+            en : in  STD_LOGIC;
+
+            pixel_in : in STD_LOGIC_VECTOR(7 downto 0);
+
+            pixel_out : out STD_LOGIC_VECTOR(7 downto 0);
+
+            valid_out : out std_logic
+        );
+    end component;
+
     constant IMAGE_WIDTH_C  : integer := 128;
     constant IMAGE_HEIGHT_C : integer := 128;
     constant PIXEL_COUNT_C  : integer := 16384;
@@ -56,7 +70,7 @@ architecture Behavioral of tb_filtre_moyenneur is
 
 begin
 
-    UUT : entity work.filtre_moyenneur
+    UUT : filtre_moyenneur
         port map (
             clk => clk_s,
             reset => reset_s,

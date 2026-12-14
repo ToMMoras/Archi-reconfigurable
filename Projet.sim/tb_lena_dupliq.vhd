@@ -34,8 +34,7 @@ begin
             
       I1 <= I1_var;
 	  DATA_AVAILABLE <= '1';
-	  wait for 10 ns;
-      
+	  wait for 10 ns;      
 
       write (Oline, O1, right, 2);
       writeline (results, Oline);
