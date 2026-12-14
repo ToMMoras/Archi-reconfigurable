@@ -38,12 +38,11 @@ entity filtre_moyenneur is
         reset : in  STD_LOGIC;
         en : in  STD_LOGIC;
 
-        p0 : in  STD_LOGIC_VECTOR(7 downto 0);
-        p1 : in  STD_LOGIC_VECTOR(7 downto 0);
-        p2 : in  STD_LOGIC_VECTOR(7 downto 0);
-        p3 : in  STD_LOGIC_VECTOR(7 downto 0);
+        pixel_in : in STD_LOGIC_VECTOR(7 downto 0);
         
-        pixel_out : out STD_LOGIC_VECTOR(7 downto 0)
+        pixel_out : out STD_LOGIC_VECTOR(7 downto 0);
+        
+        valid_out : out std_logic
     );
 
 end filtre_moyenneur;
@@ -51,62 +50,141 @@ end filtre_moyenneur;
 
 architecture behavorial of filtre_moyenneur is
 
-    signal s1_s : STD_LOGIC_VECTOR(8 downto 0);
-    signal s2_s : STD_LOGIC_VECTOR(8 downto 0);
-    signal s3_s : STD_LOGIC_VECTOR(9 downto 0);
+    type etat_type is (ATTENTE, REMPLISSAGE, CALCUL_1, CALCUL_2, SORTIE, DECALAGE, FIN);
+
+    signal etat_s : etat_type := ATTENTE;
+
+    signal p0_s, p1_s, p2_s, p3_s : STD_LOGIC_VECTOR(7 downto 0) := (others => '0');
+
+    signal compteur_s : integer range 0 to 4 := 0;
+    
+    signal compteur_fenetre_s : integer range 0 to 16381 := 0;
+
+    signal s1_s : unsigned(8 downto 0);
+    signal s2_s : unsigned(8 downto 0);
+    signal s3_s : unsigned(9 downto 0);
+    
+    signal pixel_resultat_s : STD_LOGIC_VECTOR(7 downto 0) := (others => '0');
+    signal valid_s : STD_LOGIC := '0';
     
 begin
 
     process(clk)
     begin
-
         if rising_edge(clk) then
 
             if reset = '1' then
+
+                etat_s <= ATTENTE;
+                compteur_s <= 0;
+                compteur_fenetre_s <= 0;
+
+                p0_s <= (others => '0');
+                p1_s <= (others => '0');
+                p2_s <= (others => '0');
+                p3_s <= (others => '0');
 
                 s1_s <= (others => '0');
                 s2_s <= (others => '0');
-
-            elsif en = '1' then
-
-                s1_s <= STD_LOGIC_VECTOR(
-                    resize(unsigned(p0), 9) +
-                    resize(unsigned(p1), 9)
-                );
-
-                s2_s <= STD_LOGIC_VECTOR(
-                    resize(unsigned(p2), 9) +
-                    resize(unsigned(p3), 9)
-                );
-
-            end if;
-
-        end if;
-
-    end process;
-
-    process(clk)
-    begin
-
-        if rising_edge(clk) then
-
-            if reset = '1' then
-
                 s3_s <= (others => '0');
 
-            elsif en = '1' then
+                pixel_resultat_s <= (others => '0');
+                valid_s <= '0';
 
-                s3_s <= STD_LOGIC_VECTOR(
-                    resize(unsigned(s1_s), 10) +
-                    resize(unsigned(s2_s), 10)
-                );
+            else
+
+                valid_s <= '0';
+
+                case etat_s is
+
+                    when ATTENTE =>
+                        if en = '1' then
+                            compteur_s <= 0;
+                            compteur_fenetre_s <= 0;
+                            etat_s <= REMPLISSAGE;
+                        end if;
+
+                    when REMPLISSAGE =>
+                        if en = '1' then
+
+                            case compteur_s is
+
+                                when 0 =>
+                                    p0_s <= pixel_in;
+                                    compteur_s <= 1;
+
+                                when 1 =>
+                                    p1_s <= pixel_in;
+                                    compteur_s <= 2;
+
+                                when 2 =>
+                                    p2_s <= pixel_in;
+                                    compteur_s <= 3;
+
+                                when 3 =>
+                                    p3_s <= pixel_in;
+                                    compteur_s <= 4;
+                                    etat_s <= CALCUL_1;
+
+                                when others =>
+                                    null;
+
+                            end case;
+                        end if;
+
+                    when CALCUL_1 =>
+
+                        s1_s <= resize(unsigned(p0_s), 9)
+                              + resize(unsigned(p1_s), 9);
+
+                        s2_s <= resize(unsigned(p2_s), 9)
+                              + resize(unsigned(p3_s), 9);
+
+                        etat_s <= CALCUL_2;
+
+                    when CALCUL_2 =>
+
+                        s3_s <= resize(s1_s, 10)
+                              + resize(s2_s, 10);
+
+                        etat_s <= SORTIE;
+
+                    when SORTIE =>
+
+                        pixel_resultat_s <= STD_LOGIC_VECTOR(s3_s(9 downto 2));
+                        valid_s <= '1';
+
+                        compteur_fenetre_s <= compteur_fenetre_s + 1;
+
+                        if compteur_fenetre_s = 16380 then
+                            etat_s <= FIN;
+                        else
+                            etat_s <= DECALAGE;
+                        end if;
+
+                    when DECALAGE =>
+
+                        if en = '1' then
+
+                            p0_s <= p1_s;
+                            p1_s <= p2_s;
+                            p2_s <= p3_s;
+                            p3_s <= pixel_in;
+
+                            etat_s <= CALCUL_1;
+
+                        end if;
+
+                    when FIN =>
+                        null;
+
+                end case;
 
             end if;
-
         end if;
-
     end process;
 
-    pixel_out <= s3_s(9 downto 2);
+    pixel_out <= pixel_resultat_s;
+    valid_out <= valid_s;
 
 end behavorial;

@@ -18,7 +18,6 @@
 -- 
 ----------------------------------------------------------------------------------
 
-
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.STD_LOGIC_TEXTIO.ALL;
@@ -34,55 +33,115 @@ use IEEE.NUMERIC_STD.ALL;
 --use UNISIM.VComponents.all;
 
 entity tb_filtre_moyenneur is
---  Port ( );
+    --  Port ( );
 end tb_filtre_moyenneur;
 
 architecture Behavioral of tb_filtre_moyenneur is
 
-    constant IMAGE_FILE_C : string := "Lena128x128g_8bits_r.dat";
-    constant OUTPUT_FILE_C : string := "Lena_filtre.dat";
+    constant IMAGE_WIDTH_C  : integer := 128;
+    constant IMAGE_HEIGHT_C : integer := 128;
+    constant PIXEL_COUNT_C  : integer := 16384;
+
+    constant clock_period : time := 20 ns;
+
+    type pixel_array_t is array (0 to PIXEL_COUNT_C-1)of STD_LOGIC_VECTOR(7 downto 0);
 
     signal clk_s       : STD_LOGIC := '0';
     signal reset_s     : STD_LOGIC := '0';
     signal en_s        : STD_LOGIC := '0';
-    signal done_s      : STD_LOGIC := '0';
 
-    signal p0_s        : STD_LOGIC_VECTOR(7 downto 0) := (others => '0');
-    signal p1_s        : STD_LOGIC_VECTOR(7 downto 0) := (others => '0');
-    signal p2_s        : STD_LOGIC_VECTOR(7 downto 0) := (others => '0');
-    signal p3_s        : STD_LOGIC_VECTOR(7 downto 0) := (others => '0');
-
+    signal pixel_in_s  : STD_LOGIC_VECTOR(7 downto 0) := (others => '0');
     signal pixel_out_s : STD_LOGIC_VECTOR(7 downto 0);
+    signal valid_out_s : STD_LOGIC;
 
 begin
 
     UUT : entity work.filtre_moyenneur
         port map (
-            clk       => clk_s,
-            reset     => reset_s,
-            en        => en_s,
-            p0        => p0_s,
-            p1        => p1_s,
-            p2        => p2_s,
-            p3        => p3_s,
-            pixel_out => pixel_out_s
+            clk => clk_s,
+            reset => reset_s,
+            en => en_s,
+            pixel_in  => pixel_in_s,
+            pixel_out => pixel_out_s,
+            valid_out => valid_out_s
         );
-        
-        process
-            begin
-                loop
-                    clk_s <= '0';
-                    wait for 5 ns;
-                    clk_s <= '1';
-                    wait for 5 ns;
-                end loop;
-        end process;
-        
-         process
-            begin
-                    reset_s  <= '1';
-                    wait for 20 ns;
-                    reset_s <= '0';
-        end process;
-        
+
+    horloge : process
+    begin
+        clk_s <= '0';
+        wait for clock_period / 2;
+        clk_s <= '1';
+        wait for clock_period / 2;
+    end process;
+
+    simulation : process
+
+        file image_file  : TEXT;
+        file output_file : TEXT;
+
+        variable L_in  : LINE;
+        variable L_out : LINE;
+
+        variable pixel_data : pixel_array_t;
+
+    begin
+
+        file_open(image_file, "Lena128x128g_8bits_r.dat", READ_MODE);
+
+        for i in 0 to PIXEL_COUNT_C-1 loop
+
+            readline(image_file, L_in);
+            read(L_in, pixel_data(i));
+
+        end loop;
+
+        file_close(image_file);
+
+        file_open(output_file, "Lena_filtre.dat", WRITE_MODE);
+
+        reset_s <= '1';
+        en_s <= '0';
+        wait until rising_edge(clk_s);
+        wait for 1 ns;
+        reset_s <= '0';
+        en_s <= '1';
+        wait until rising_edge(clk_s);
+        wait for 1 ns;
+
+        for i in 0 to 3 loop
+            pixel_in_s <= pixel_data(i);
+            wait until rising_edge(clk_s);
+            wait for 1 ns;
+        end loop;
+
+        loop
+            wait until rising_edge(clk_s);
+            wait for 1 ns;
+            exit when valid_out_s = '1';
+        end loop;
+
+        write(L_out, pixel_out_s);
+        writeline(output_file, L_out);
+
+        for i in 4 to PIXEL_COUNT_C-1 loop
+            pixel_in_s <= pixel_data(i);
+            wait until rising_edge(clk_s);
+            wait for 1 ns;
+
+            loop
+                wait until rising_edge(clk_s);
+                wait for 1 ns;
+                exit when valid_out_s = '1';
+            end loop;
+
+            write(L_out, pixel_out_s);
+            writeline(output_file, L_out);
+        end loop;
+
+        en_s <= '0';
+        file_close(output_file);
+        wait;
+
+    end process;
+
 end Behavioral;
