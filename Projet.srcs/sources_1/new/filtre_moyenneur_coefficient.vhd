@@ -41,26 +41,25 @@ entity filtre_moyenneur_coefficient is
         pixel_in : in STD_LOGIC_VECTOR(7 downto 0);
 
         pixel_out : out STD_LOGIC_VECTOR(7 downto 0);
-        
+
         coefficient_0 : in std_logic_vector (3 downto 0);
         coefficient_1 : in std_logic_vector (3 downto 0);
         coefficient_2 : in std_logic_vector (3 downto 0);
         coefficient_3 : in std_logic_vector (3 downto 0);
-        
+
         valid_out : out std_logic
-        );
+    );
 
 end filtre_moyenneur_coefficient;
 
 architecture behavorial of filtre_moyenneur_coefficient is
-    
-    constant taille_pixel : integer := 7; 
-    constant taille_apres_multiplieur : integer := 12;
-    constant taille_apres_premiere_somme : integer := 13;
-    constant taille_apres_deuxieme_somme : integer := 14; 
-    
+
+    constant taille_pixel : integer := 7;
+    constant taille_apres_multiplieur : integer := 11;
+    constant taille_apres_premiere_somme : integer := 12;
+    constant taille_apres_deuxieme_somme : integer := 13;
+
     type etat_type is (ATTENTE, REMPLISSAGE, CALCUL_0, CALCUL_1, CALCUL_2, SORTIE, DECALAGE, FIN);
-    
 
     signal etat_s : etat_type := ATTENTE;
 
@@ -76,10 +75,10 @@ architecture behavorial of filtre_moyenneur_coefficient is
 
     signal pixel_resultat_s : STD_LOGIC_VECTOR(taille_pixel downto 0) := (others => '0');
     signal valid_s : STD_LOGIC := '0';
-    
+
     signal p0_xs : unsigned(taille_apres_multiplieur downto 0);
     signal p1_xs : unsigned(taille_apres_multiplieur downto 0);
-    signal p2_xs : unsigned(taille_apres_multiplieur downto 0); 
+    signal p2_xs : unsigned(taille_apres_multiplieur downto 0);
     signal p3_xs : unsigned(taille_apres_multiplieur downto 0);
 
 begin
@@ -139,42 +138,42 @@ begin
                                 when 3 =>
                                     p3_s <= pixel_in;
                                     compteur_s <= 4;
-                                    etat_s <= CALCUL_1;
+                                    etat_s <= CALCUL_0;
 
                                 when others =>
                                     null;
 
                             end case;
                         end if;
-                        
+
                     when CALCUL_0 =>
-                        p0_xs <= unsigned(p0_s) * unsigned(coefficient_1);
-                        p1_xs <= unsigned(p1_s) * unsigned(coefficient_1);
-                        p2_xs <= unsigned(p2_s) * unsigned(coefficient_2);
-                        p3_xs <= unsigned(p3_s) * unsigned(coefficient_3);
-                        
-                        -- Modifier la suite !! fin de séance ici, pour la suite, dans les sommes suivantes ne pas prendre p0_s mais bien p0_xs !!
+
+                        p0_xs <= resize(unsigned(p0_s) * unsigned(coefficient_0), p0_xs'length);
+                        p1_xs <= resize(unsigned(p1_s) * unsigned(coefficient_1), p1_xs'length);
+                        p2_xs <= resize(unsigned(p2_s) * unsigned(coefficient_2), p2_xs'length);
+                        p3_xs <= resize(unsigned(p3_s) * unsigned(coefficient_3), p3_xs'length);
+
+                        etat_s <= CALCUL_1;
+
+                    -- Modifier la suite !! fin de séance ici, pour la suite, dans les sommes suivantes ne pas prendre p0_s mais bien p0_xs !!
 
                     when CALCUL_1 =>
 
-                        s1_s <= resize(unsigned(p0_s), taille_apres_premiere_somme)
- + resize(unsigned(p1_s), taille_apres_premiere_somme );
+                        s1_s <= resize((p0_xs), s1_s'length) + resize((p1_xs), s1_s'length );
 
-                        s2_s <= resize(unsigned(p2_s), taille_apres_premiere_somme)
- + resize(unsigned(p3_s), taille_apres_premiere_somme);
+                        s2_s <= resize((p2_xs), s2_s'length) + resize((p3_xs), s2_s'length);
 
                         etat_s <= CALCUL_2;
 
                     when CALCUL_2 =>
 
-                        s3_s <= resize(s1_s, taille_apres_deuxieme_somme)
- + resize(s2_s, taille_apres_deuxieme_somme );
+                        s3_s <= resize(s1_s, s3_s'length)+ resize(s2_s, s3_s'length );
 
                         etat_s <= SORTIE;
 
                     when SORTIE =>
 
-                        pixel_resultat_s <= STD_LOGIC_VECTOR(s3_s(taille_pixel downto 2));
+                        pixel_resultat_s <= STD_LOGIC_VECTOR(s3_s(9 downto 2));
                         valid_s <= '1';
 
                         compteur_fenetre_s <= compteur_fenetre_s + 1;
@@ -194,7 +193,7 @@ begin
                             p2_s <= p3_s;
                             p3_s <= pixel_in;
 
-                            etat_s <= CALCUL_1;
+                            etat_s <= CALCUL_0;
 
                         end if;
 

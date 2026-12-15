@@ -1,7 +1,7 @@
-Running: xsim.dir/tb_filtre_moyenneur_behav/xsimk.exe -simmode gui -wdb tb_filtre_moyenneur_behav.wdb -simrunnum 0 -socket 57614
+Running: xsim.dir/tb_filtre_moyenneur_behav/xsimk.exe -simmode gui -wdb tb_filtre_moyenneur_behav.wdb -simrunnum 0 -socket 50186
 Design successfully loaded
-Design Loading Memory Usage: 10352 KB (Peak: 10352 KB)
-Design Loading CPU Usage: 46 ms
+Design Loading Memory Usage: 10080 KB (Peak: 10080 KB)
+Design Loading CPU Usage: 30 ms
 Simulation completed
-Simulation Memory Usage: 18816 KB (Peak: 18816 KB)
-Simulation CPU Usage: 171 ms
+Simulation Memory Usage: 18784 KB (Peak: 18784 KB)
+Simulation CPU Usage: 140 ms
