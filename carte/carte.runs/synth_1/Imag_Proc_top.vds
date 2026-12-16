@@ -1,0 +1,398 @@
+#-----------------------------------------------------------
+# Vivado v2021.2 (64-bit)
+# SW Build 3367213 on Tue Oct 19 02:48:09 MDT 2021
+# IP Build 3369179 on Thu Oct 21 08:25:16 MDT 2021
+# Start of session at: Wed Dec 16 16:06:48 2026
+# Process ID: 15388
+# Current directory: C:/Users/tm153597/Projet/Archi-reconfigurable/carte/carte.runs/synth_1
+# Command line: vivado.exe -log Imag_Proc_top.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source Imag_Proc_top.tcl
+# Log file: C:/Users/tm153597/Projet/Archi-reconfigurable/carte/carte.runs/synth_1/Imag_Proc_top.vds
+# Journal file: C:/Users/tm153597/Projet/Archi-reconfigurable/carte/carte.runs/synth_1\vivado.jou
+# Running On: PT-PC-E0234W, OS: Windows, CPU Frequency: 2381 MHz, CPU Physical cores: 20, Host memory: 33775 MB
+#-----------------------------------------------------------
+source Imag_Proc_top.tcl -notrace
+Command: synth_design -top Imag_Proc_top -part xc7a100tcsg324-1
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7a100t'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7a100t'
+INFO: [Device 21-403] Loading part xc7a100tcsg324-1
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 9728
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 1239.039 ; gain = 0.000
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-1565] actual for formal port rst is neither a static name nor a globally static expression [C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/DataFlow_Display.vhd:150]
+WARNING: [Synth 8-1565] actual for formal port rst is neither a static name nor a globally static expression [C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/DataFlow_Display.vhd:182]
+WARNING: [Synth 8-1565] actual for formal port data_proc is neither a static name nor a globally static expression [C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/Imag_proc_top.vhd:145]
+INFO: [Synth 8-638] synthesizing module 'Imag_Proc_top' [C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/Imag_proc_top.vhd:64]
+INFO: [Synth 8-3491] module 'DataFlow_Display' declared at 'C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/DataFlow_Display.vhd:35' bound to instance 'Inst_DataFlow_Display' of component 'DataFlow_Display' [C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/Imag_proc_top.vhd:134]
+INFO: [Synth 8-638] synthesizing module 'DataFlow_Display' [C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/DataFlow_Display.vhd:59]
+INFO: [Synth 8-3491] module 'fifo_imag_9b_32K' declared at 'C:/Users/tm153597/Projet/Archi-reconfigurable/carte/carte.runs/synth_1/.Xil/Vivado-15388-PT-PC-E0234W/realtime/fifo_imag_9b_32K_stub.v:6' bound to instance 'fifo_orig' of component 'fifo_imag_9b_32K' [C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/DataFlow_Display.vhd:148]
+INFO: [Synth 8-6157] synthesizing module 'fifo_imag_9b_32K' [C:/Users/tm153597/Projet/Archi-reconfigurable/carte/carte.runs/synth_1/.Xil/Vivado-15388-PT-PC-E0234W/realtime/fifo_imag_9b_32K_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'fifo_imag_9b_32K' (1#1) [C:/Users/tm153597/Projet/Archi-reconfigurable/carte/carte.runs/synth_1/.Xil/Vivado-15388-PT-PC-E0234W/realtime/fifo_imag_9b_32K_stub.v:6]
+INFO: [Synth 8-3491] module 'fifo_imag_9b_32K' declared at 'C:/Users/tm153597/Projet/Archi-reconfigurable/carte/carte.runs/synth_1/.Xil/Vivado-15388-PT-PC-E0234W/realtime/fifo_imag_9b_32K_stub.v:6' bound to instance 'fifo_proc' of component 'fifo_imag_9b_32K' [C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/DataFlow_Display.vhd:180]
+INFO: [Synth 8-3491] module 'Vga_df' declared at 'C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/Vga_df.vhd:8' bound to instance 'Inst_VGA' of component 'Vga_df' [C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/DataFlow_Display.vhd:213]
+INFO: [Synth 8-638] synthesizing module 'Vga_df' [C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/Vga_df.vhd:34]
+INFO: [Synth 8-3491] module 'BackgroundVGA' declared at 'C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/BackgroundVGA.vhd:6' bound to instance 'Inst_BackgroundVGA' of component 'BackgroundVGA' [C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/Vga_df.vhd:274]
+INFO: [Synth 8-638] synthesizing module 'BackgroundVGA' [C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/BackgroundVGA.vhd:14]
+INFO: [Synth 8-256] done synthesizing module 'BackgroundVGA' (2#1) [C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/BackgroundVGA.vhd:14]
+INFO: [Synth 8-3491] module 'PxlClkGen' declared at 'C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/PxlClkGen.vhd:74' bound to instance 'Inst_PxlClkGen' of component 'PxlClkGen' [C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/Vga_df.vhd:284]
+INFO: [Synth 8-638] synthesizing module 'PxlClkGen' [C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/PxlClkGen.vhd:85]
+	Parameter BANDWIDTH bound to: OPTIMIZED - type: string 
+	Parameter CLKFBOUT_MULT_F bound to: 10.125000 - type: double 
+	Parameter CLKFBOUT_PHASE bound to: 0.000000 - type: double 
+	Parameter CLKFBOUT_USE_FINE_PS bound to: 0 - type: bool 
+	Parameter CLKIN1_PERIOD bound to: 10.000000 - type: double 
+	Parameter CLKOUT0_DIVIDE_F bound to: 9.375000 - type: double 
+	Parameter CLKOUT0_DUTY_CYCLE bound to: 0.500000 - type: double 
+	Parameter CLKOUT0_PHASE bound to: 0.000000 - type: double 
+	Parameter CLKOUT0_USE_FINE_PS bound to: 0 - type: bool 
+	Parameter CLKOUT4_CASCADE bound to: 0 - type: bool 
+	Parameter COMPENSATION bound to: ZHOLD - type: string 
+	Parameter DIVCLK_DIVIDE bound to: 1 - type: integer 
+	Parameter REF_JITTER1 bound to: 0.010000 - type: double 
+	Parameter STARTUP_WAIT bound to: 0 - type: bool 
+INFO: [Synth 8-113] binding component instance 'mmcm_adv_inst' to cell 'MMCME2_ADV' [C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/PxlClkGen.vhd:126]
+INFO: [Synth 8-113] binding component instance 'clkf_buf' to cell 'BUFG' [C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/PxlClkGen.vhd:185]
+INFO: [Synth 8-113] binding component instance 'clkout1_buf' to cell 'BUFG' [C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/PxlClkGen.vhd:191]
+INFO: [Synth 8-256] done synthesizing module 'PxlClkGen' (3#1) [C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/PxlClkGen.vhd:85]
+	Parameter H_BEGIN bound to: 388 - type: integer 
+	Parameter V_BEGIN bound to: 888 - type: integer 
+INFO: [Synth 8-3491] module 'MyPicDisplayRomBRAM' declared at 'C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/MyPicDisplayRomBRAM.vhd:8' bound to instance 'Inst_mp' of component 'MyPicDisplayRomBRAM' [C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/Vga_df.vhd:404]
+INFO: [Synth 8-638] synthesizing module 'MyPicDisplayRomBRAM' [C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/MyPicDisplayRomBRAM.vhd:22]
+	Parameter H_BEGIN bound to: 388 - type: integer 
+	Parameter V_BEGIN bound to: 888 - type: integer 
+WARNING: [Synth 8-6014] Unused sequential element ena_reg was removed.  [C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/MyPicDisplayRomBRAM.vhd:61]
+WARNING: [Synth 8-6014] Unused sequential element addr_reg_reg was removed.  [C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/MyPicDisplayRomBRAM.vhd:63]
+WARNING: [Synth 8-6014] Unused sequential element BLUE_O_reg was removed.  [C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/MyPicDisplayRomBRAM.vhd:70]
+WARNING: [Synth 8-6014] Unused sequential element GREEN_O_reg was removed.  [C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/MyPicDisplayRomBRAM.vhd:71]
+INFO: [Synth 8-256] done synthesizing module 'MyPicDisplayRomBRAM' (4#1) [C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/MyPicDisplayRomBRAM.vhd:22]
+WARNING: [Synth 8-6014] Unused sequential element iosifpic_red_dly_reg was removed.  [C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/Vga_df.vhd:451]
+WARNING: [Synth 8-6014] Unused sequential element iosifpic_green_dly_reg was removed.  [C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/Vga_df.vhd:452]
+WARNING: [Synth 8-6014] Unused sequential element iosifpic_blue_dly_reg was removed.  [C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/Vga_df.vhd:453]
+WARNING: [Synth 8-3848] Net mic_red in module/entity Vga_df does not have driver. [C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/Vga_df.vhd:224]
+WARNING: [Synth 8-3848] Net mic_red_OP in module/entity Vga_df does not have driver. [C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/Vga_df.vhd:228]
+WARNING: [Synth 8-3848] Net mic_green in module/entity Vga_df does not have driver. [C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/Vga_df.vhd:226]
+WARNING: [Synth 8-3848] Net mic_green_OP in module/entity Vga_df does not have driver. [C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/Vga_df.vhd:230]
+WARNING: [Synth 8-3848] Net mic_blue in module/entity Vga_df does not have driver. [C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/Vga_df.vhd:225]
+WARNING: [Synth 8-3848] Net mic_blue_OP in module/entity Vga_df does not have driver. [C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/Vga_df.vhd:229]
+INFO: [Synth 8-256] done synthesizing module 'Vga_df' (5#1) [C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/Vga_df.vhd:34]
+INFO: [Synth 8-256] done synthesizing module 'DataFlow_Display' (6#1) [C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/DataFlow_Display.vhd:59]
+INFO: [Synth 8-3491] module 'imgRom_pixGL8b' declared at 'C:/Users/tm153597/Projet/Archi-reconfigurable/carte/carte.runs/synth_1/.Xil/Vivado-15388-PT-PC-E0234W/realtime/imgRom_pixGL8b_stub.v:6' bound to instance 'img_lena_8bits' of component 'imgRom_pixGL8b' [C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/Imag_proc_top.vhd:173]
+INFO: [Synth 8-6157] synthesizing module 'imgRom_pixGL8b' [C:/Users/tm153597/Projet/Archi-reconfigurable/carte/carte.runs/synth_1/.Xil/Vivado-15388-PT-PC-E0234W/realtime/imgRom_pixGL8b_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'imgRom_pixGL8b' (7#1) [C:/Users/tm153597/Projet/Archi-reconfigurable/carte/carte.runs/synth_1/.Xil/Vivado-15388-PT-PC-E0234W/realtime/imgRom_pixGL8b_stub.v:6]
+WARNING: [Synth 8-6426] Mix of Sync and Async assignments to register 'LED_reg' in module 'Imag_Proc_top' in the same process may cause logic issues. 
+ Please split the sync and async parts into different processes [C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/Imag_proc_top.vhd:156]
+WARNING: [Synth 8-3848] Net Switch_start in module/entity Imag_Proc_top does not have driver. [C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/Imag_proc_top.vhd:108]
+INFO: [Synth 8-256] done synthesizing module 'Imag_Proc_top' (8#1) [C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/Imag_proc_top.vhd:64]
+WARNING: [Synth 8-3917] design Imag_Proc_top has port LED[15] driven by constant 0
+WARNING: [Synth 8-3917] design Imag_Proc_top has port LED[14] driven by constant 0
+WARNING: [Synth 8-3917] design Imag_Proc_top has port LED[13] driven by constant 0
+WARNING: [Synth 8-3917] design Imag_Proc_top has port LED[12] driven by constant 0
+WARNING: [Synth 8-3917] design Imag_Proc_top has port LED[11] driven by constant 0
+WARNING: [Synth 8-3917] design Imag_Proc_top has port LED[10] driven by constant 0
+WARNING: [Synth 8-3917] design Imag_Proc_top has port LED[9] driven by constant 0
+WARNING: [Synth 8-3917] design Imag_Proc_top has port LED[8] driven by constant 0
+WARNING: [Synth 8-3917] design Imag_Proc_top has port LED[7] driven by constant 0
+WARNING: [Synth 8-3917] design Imag_Proc_top has port LED[6] driven by constant 0
+WARNING: [Synth 8-3917] design Imag_Proc_top has port LED[1] driven by constant 1
+WARNING: [Synth 8-7129] Port H_COUNT_I[11] in module MyPicDisplayRomBRAM is either unconnected or has no load
+WARNING: [Synth 8-7129] Port H_COUNT_I[10] in module MyPicDisplayRomBRAM is either unconnected or has no load
+WARNING: [Synth 8-7129] Port H_COUNT_I[9] in module MyPicDisplayRomBRAM is either unconnected or has no load
+WARNING: [Synth 8-7129] Port H_COUNT_I[8] in module MyPicDisplayRomBRAM is either unconnected or has no load
+WARNING: [Synth 8-7129] Port H_COUNT_I[7] in module MyPicDisplayRomBRAM is either unconnected or has no load
+WARNING: [Synth 8-7129] Port H_COUNT_I[6] in module MyPicDisplayRomBRAM is either unconnected or has no load
+WARNING: [Synth 8-7129] Port H_COUNT_I[5] in module MyPicDisplayRomBRAM is either unconnected or has no load
+WARNING: [Synth 8-7129] Port H_COUNT_I[4] in module MyPicDisplayRomBRAM is either unconnected or has no load
+WARNING: [Synth 8-7129] Port H_COUNT_I[3] in module MyPicDisplayRomBRAM is either unconnected or has no load
+WARNING: [Synth 8-7129] Port H_COUNT_I[2] in module MyPicDisplayRomBRAM is either unconnected or has no load
+WARNING: [Synth 8-7129] Port H_COUNT_I[1] in module MyPicDisplayRomBRAM is either unconnected or has no load
+WARNING: [Synth 8-7129] Port H_COUNT_I[0] in module MyPicDisplayRomBRAM is either unconnected or has no load
+WARNING: [Synth 8-7129] Port V_COUNT_I[11] in module MyPicDisplayRomBRAM is either unconnected or has no load
+WARNING: [Synth 8-7129] Port V_COUNT_I[10] in module MyPicDisplayRomBRAM is either unconnected or has no load
+WARNING: [Synth 8-7129] Port V_COUNT_I[9] in module MyPicDisplayRomBRAM is either unconnected or has no load
+WARNING: [Synth 8-7129] Port V_COUNT_I[8] in module MyPicDisplayRomBRAM is either unconnected or has no load
+WARNING: [Synth 8-7129] Port V_COUNT_I[7] in module MyPicDisplayRomBRAM is either unconnected or has no load
+WARNING: [Synth 8-7129] Port V_COUNT_I[6] in module MyPicDisplayRomBRAM is either unconnected or has no load
+WARNING: [Synth 8-7129] Port V_COUNT_I[5] in module MyPicDisplayRomBRAM is either unconnected or has no load
+WARNING: [Synth 8-7129] Port V_COUNT_I[4] in module MyPicDisplayRomBRAM is either unconnected or has no load
+WARNING: [Synth 8-7129] Port V_COUNT_I[3] in module MyPicDisplayRomBRAM is either unconnected or has no load
+WARNING: [Synth 8-7129] Port V_COUNT_I[2] in module MyPicDisplayRomBRAM is either unconnected or has no load
+WARNING: [Synth 8-7129] Port V_COUNT_I[1] in module MyPicDisplayRomBRAM is either unconnected or has no load
+WARNING: [Synth 8-7129] Port V_COUNT_I[0] in module MyPicDisplayRomBRAM is either unconnected or has no load
+WARNING: [Synth 8-7129] Port fifo_full_orig in module Vga_df is either unconnected or has no load
+WARNING: [Synth 8-7129] Port fifo_empty_orig in module Vga_df is either unconnected or has no load
+WARNING: [Synth 8-7129] Port fifo_prog_full_orig in module Vga_df is either unconnected or has no load
+WARNING: [Synth 8-7129] Port fifo_full_proc in module Vga_df is either unconnected or has no load
+WARNING: [Synth 8-7129] Port fifo_empty_proc in module Vga_df is either unconnected or has no load
+WARNING: [Synth 8-7129] Port fifo_prog_full_proc in module Vga_df is either unconnected or has no load
+WARNING: [Synth 8-7129] Port Switch_start in module DataFlow_Display is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ISRealFreq in module Imag_Proc_top is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ISPureFreq in module Imag_Proc_top is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ISFIFO in module Imag_Proc_top is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ISFast in module Imag_Proc_top is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ISSlow in module Imag_Proc_top is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ISVolUp in module Imag_Proc_top is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ISVolDown in module Imag_Proc_top is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ISSiren in module Imag_Proc_top is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ISMusic in module Imag_Proc_top is either unconnected or has no load
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:05 . Memory (MB): peak = 1365.438 ; gain = 126.398
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 1365.438 ; gain = 126.398
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 1365.438 ; gain = 126.398
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:02 . Memory (MB): peak = 1427.016 ; gain = 7.996
+INFO: [Netlist 29-17] Analyzing 1 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [c:/Users/tm153597/Projet/Archi-reconfigurable/carte/carte.gen/sources_1/ip/fifo_imag_9b_32K/fifo_imag_9b_32K/fifo_imag_9b_32K_in_context.xdc] for cell 'Inst_DataFlow_Display/fifo_orig'
+Finished Parsing XDC File [c:/Users/tm153597/Projet/Archi-reconfigurable/carte/carte.gen/sources_1/ip/fifo_imag_9b_32K/fifo_imag_9b_32K/fifo_imag_9b_32K_in_context.xdc] for cell 'Inst_DataFlow_Display/fifo_orig'
+Parsing XDC File [c:/Users/tm153597/Projet/Archi-reconfigurable/carte/carte.gen/sources_1/ip/fifo_imag_9b_32K/fifo_imag_9b_32K/fifo_imag_9b_32K_in_context.xdc] for cell 'Inst_DataFlow_Display/fifo_proc'
+Finished Parsing XDC File [c:/Users/tm153597/Projet/Archi-reconfigurable/carte/carte.gen/sources_1/ip/fifo_imag_9b_32K/fifo_imag_9b_32K/fifo_imag_9b_32K_in_context.xdc] for cell 'Inst_DataFlow_Display/fifo_proc'
+Parsing XDC File [c:/Users/tm153597/Projet/Archi-reconfigurable/carte/carte.gen/sources_1/ip/imgRom_pixGL8b/imgRom_pixGL8b/imgRom_pixGL8b_in_context.xdc] for cell 'img_lena_8bits'
+Finished Parsing XDC File [c:/Users/tm153597/Projet/Archi-reconfigurable/carte/carte.gen/sources_1/ip/imgRom_pixGL8b/imgRom_pixGL8b/imgRom_pixGL8b_in_context.xdc] for cell 'img_lena_8bits'
+Parsing XDC File [C:/Users/tm153597/Projet/Archi-reconfigurable/carte/imag_proc_DDR.xdc]
+INFO: [Timing 38-2] Deriving generated clocks [C:/Users/tm153597/Projet/Archi-reconfigurable/carte/imag_proc_DDR.xdc:11]
+Finished Parsing XDC File [C:/Users/tm153597/Projet/Archi-reconfigurable/carte/imag_proc_DDR.xdc]
+INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [C:/Users/tm153597/Projet/Archi-reconfigurable/carte/imag_proc_DDR.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/Imag_Proc_top_propImpl.xdc].
+Resolution: To avoid this warning, move constraints listed in [.Xil/Imag_Proc_top_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3064.004 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 3064.004 ; gain = 0.000
+WARNING: [Timing 38-316] Clock period '20.000' specified during out-of-context synthesis of instance 'img_lena_8bits' at clock pin 'clka' is different from the actual clock period '10.000', this can lead to different synthesis results.
+WARNING: [Timing 38-316] Clock period '10.000' specified during out-of-context synthesis of instance 'Inst_DataFlow_Display/fifo_orig' at clock pin 'rd_clk' is different from the actual clock period '9.259', this can lead to different synthesis results.
+WARNING: [Timing 38-316] Clock period '10.000' specified during out-of-context synthesis of instance 'Inst_DataFlow_Display/fifo_proc' at clock pin 'rd_clk' is different from the actual clock period '9.259', this can lead to different synthesis results.
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:22 ; elapsed = 00:00:23 . Memory (MB): peak = 3064.004 ; gain = 1824.965
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7a100tcsg324-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:22 ; elapsed = 00:00:23 . Memory (MB): peak = 3064.004 ; gain = 1824.965
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+Applied set_property KEEP_HIERARCHY = SOFT for Inst_DataFlow_Display/fifo_orig. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for Inst_DataFlow_Display/fifo_proc. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for img_lena_8bits. (constraint file  auto generated constraint).
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:22 ; elapsed = 00:00:23 . Memory (MB): peak = 3064.004 ; gain = 1824.965
+---------------------------------------------------------------------------------
+INFO: [Synth 8-802] inferred FSM for state register 'STATEG_reg' in module 'Imag_Proc_top'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                      s1 |                              001 |                              000
+                      s2 |                              010 |                              001
+                      s3 |                              100 |                              010
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'STATEG_reg' using encoding 'one-hot' in module 'Imag_Proc_top'
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:24 ; elapsed = 00:00:25 . Memory (MB): peak = 3064.004 ; gain = 1824.965
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input   21 Bit       Adders := 1     
++---Registers : 
+	               16 Bit    Registers := 1     
+	               12 Bit    Registers := 2     
+	                4 Bit    Registers := 15    
+	                1 Bit    Registers := 14    
++---Muxes : 
+	   3 Input   16 Bit        Muxes := 2     
+	  15 Input    4 Bit        Muxes := 2     
+	   3 Input    3 Bit        Muxes := 1     
+	   2 Input    3 Bit        Muxes := 3     
+	   2 Input    1 Bit        Muxes := 1     
+	   3 Input    1 Bit        Muxes := 4     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 240 (col length:80)
+BRAMs: 270 (col length: RAMB18 80 RAMB36 40)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+WARNING: [Synth 8-3917] design Imag_Proc_top has port LED[15] driven by constant 0
+WARNING: [Synth 8-3917] design Imag_Proc_top has port LED[14] driven by constant 0
+WARNING: [Synth 8-3917] design Imag_Proc_top has port LED[13] driven by constant 0
+WARNING: [Synth 8-3917] design Imag_Proc_top has port LED[12] driven by constant 0
+WARNING: [Synth 8-3917] design Imag_Proc_top has port LED[11] driven by constant 0
+WARNING: [Synth 8-3917] design Imag_Proc_top has port LED[10] driven by constant 0
+WARNING: [Synth 8-3917] design Imag_Proc_top has port LED[9] driven by constant 0
+WARNING: [Synth 8-3917] design Imag_Proc_top has port LED[8] driven by constant 0
+WARNING: [Synth 8-3917] design Imag_Proc_top has port LED[7] driven by constant 0
+WARNING: [Synth 8-3917] design Imag_Proc_top has port LED[6] driven by constant 0
+WARNING: [Synth 8-3917] design Imag_Proc_top has port LED[1] driven by constant 1
+WARNING: [Synth 8-7129] Port fifo_full_orig in module Vga_df is either unconnected or has no load
+WARNING: [Synth 8-7129] Port fifo_empty_orig in module Vga_df is either unconnected or has no load
+WARNING: [Synth 8-7129] Port fifo_prog_full_orig in module Vga_df is either unconnected or has no load
+WARNING: [Synth 8-7129] Port fifo_full_proc in module Vga_df is either unconnected or has no load
+WARNING: [Synth 8-7129] Port fifo_empty_proc in module Vga_df is either unconnected or has no load
+WARNING: [Synth 8-7129] Port fifo_prog_full_proc in module Vga_df is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ISRealFreq in module Imag_Proc_top is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ISPureFreq in module Imag_Proc_top is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ISFIFO in module Imag_Proc_top is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ISFast in module Imag_Proc_top is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ISSlow in module Imag_Proc_top is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ISVolUp in module Imag_Proc_top is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ISVolDown in module Imag_Proc_top is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ISSiren in module Imag_Proc_top is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ISMusic in module Imag_Proc_top is either unconnected or has no load
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:27 ; elapsed = 00:00:28 . Memory (MB): peak = 3064.004 ; gain = 1824.965
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:29 ; elapsed = 00:00:31 . Memory (MB): peak = 3064.004 ; gain = 1824.965
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:29 ; elapsed = 00:00:31 . Memory (MB): peak = 3064.004 ; gain = 1824.965
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:30 ; elapsed = 00:00:31 . Memory (MB): peak = 3064.004 ; gain = 1824.965
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:32 ; elapsed = 00:00:33 . Memory (MB): peak = 3064.004 ; gain = 1824.965
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:32 ; elapsed = 00:00:33 . Memory (MB): peak = 3064.004 ; gain = 1824.965
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:32 ; elapsed = 00:00:33 . Memory (MB): peak = 3064.004 ; gain = 1824.965
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:32 ; elapsed = 00:00:33 . Memory (MB): peak = 3064.004 ; gain = 1824.965
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:32 ; elapsed = 00:00:33 . Memory (MB): peak = 3064.004 ; gain = 1824.965
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:32 ; elapsed = 00:00:33 . Memory (MB): peak = 3064.004 ; gain = 1824.965
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++------+-----------------+----------+
+|      |BlackBox name    |Instances |
++------+-----------------+----------+
+|1     |imgRom_pixGL8b   |         1|
+|2     |fifo_imag_9b_32K |         2|
++------+-----------------+----------+
+
+Report Cell Usage: 
++------+-----------------+------+
+|      |Cell             |Count |
++------+-----------------+------+
+|1     |fifo_imag_9b_32K |     2|
+|3     |imgRom_pixGL8b   |     1|
+|4     |BUFG             |     3|
+|5     |CARRY4           |    84|
+|6     |LUT1             |    34|
+|7     |LUT2             |   304|
+|8     |LUT3             |    54|
+|9     |LUT4             |    81|
+|10    |LUT5             |   201|
+|11    |LUT6             |   616|
+|12    |MMCME2_ADV       |     1|
+|13    |MUXF7            |    71|
+|14    |MUXF8            |     4|
+|15    |FDCE             |    21|
+|16    |FDPE             |     1|
+|17    |FDRE             |   142|
+|18    |IBUF             |     3|
+|19    |OBUF             |    30|
++------+-----------------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:32 ; elapsed = 00:00:33 . Memory (MB): peak = 3064.004 ; gain = 1824.965
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 27 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:12 ; elapsed = 00:00:18 . Memory (MB): peak = 3064.004 ; gain = 126.398
+Synthesis Optimization Complete : Time (s): cpu = 00:00:32 ; elapsed = 00:00:33 . Memory (MB): peak = 3064.004 ; gain = 1824.965
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.005 . Memory (MB): peak = 3064.004 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 160 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3064.004 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete, checksum: 4eb8b43d
+INFO: [Common 17-83] Releasing license: Synthesis
+47 Infos, 99 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:33 ; elapsed = 00:00:36 . Memory (MB): peak = 3064.004 ; gain = 1824.965
+INFO: [Common 17-1381] The checkpoint 'C:/Users/tm153597/Projet/Archi-reconfigurable/carte/carte.runs/synth_1/Imag_Proc_top.dcp' has been generated.
+INFO: [runtcl-4] Executing : report_utilization -file Imag_Proc_top_utilization_synth.rpt -pb Imag_Proc_top_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Wed Dec 16 16:07:28 2026...

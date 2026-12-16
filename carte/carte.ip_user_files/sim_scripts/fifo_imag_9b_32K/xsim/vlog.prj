@@ -1,0 +1,6 @@
+verilog xil_defaultlib  \
+"../../../../carte.gen/sources_1/ip/fifo_imag_9b_32K/sim/fifo_imag_9b_32K.v" \
+
+verilog xil_defaultlib "glbl.v"
+
+nosort
