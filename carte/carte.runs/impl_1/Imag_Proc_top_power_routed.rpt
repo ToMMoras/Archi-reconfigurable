@@ -1,7 +1,7 @@
 Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2021.2 (win64) Build 3367213 Tue Oct 19 02:48:09 MDT 2021
-| Date             : Wed Dec 16 16:08:16 2026
+| Date             : Fri Dec 18 16:27:12 2026
 | Host             : PT-PC-E0234W running 64-bit major release  (build 9200)
 | Command          : report_power -file Imag_Proc_top_power_routed.rpt -pb Imag_Proc_top_power_summary_routed.pb -rpx Imag_Proc_top_power_routed.rpx
 | Design           : Imag_Proc_top
@@ -30,10 +30,10 @@ Table of Contents
 ----------
 
 +--------------------------+--------------+
-| Total On-Chip Power (W)  | 0.239        |
+| Total On-Chip Power (W)  | 0.237        |
 | Design Power Budget (W)  | Unspecified* |
 | Power Budget Margin (W)  | NA           |
-| Dynamic (W)              | 0.141        |
+| Dynamic (W)              | 0.139        |
 | Device Static (W)        | 0.098        |
 | Effective TJA (C/W)      | 4.6          |
 | Max Ambient (C)          | 83.9         |
@@ -52,19 +52,19 @@ Table of Contents
 +----------------+-----------+----------+-----------+-----------------+
 | On-Chip        | Power (W) | Used     | Available | Utilization (%) |
 +----------------+-----------+----------+-----------+-----------------+
-| Clocks         |     0.009 |        5 |       --- |             --- |
-| Slice Logic    |     0.002 |     2565 |       --- |             --- |
-|   LUT as Logic |     0.002 |     1310 |     63400 |            2.07 |
-|   Register     |    <0.001 |      627 |    126800 |            0.49 |
-|   CARRY4       |    <0.001 |      116 |     15850 |            0.73 |
+| Clocks         |     0.008 |        5 |       --- |             --- |
+| Slice Logic    |     0.002 |     2668 |       --- |             --- |
+|   LUT as Logic |     0.002 |     1336 |     63400 |            2.11 |
+|   CARRY4       |    <0.001 |      125 |     15850 |            0.79 |
+|   Register     |    <0.001 |      693 |    126800 |            0.55 |
 |   F7/F8 Muxes  |    <0.001 |       85 |     63400 |            0.13 |
-|   Others       |     0.000 |      148 |       --- |             --- |
-| Signals        |     0.003 |     1826 |       --- |             --- |
-| Block RAM      |     0.003 |       20 |       135 |           14.81 |
+|   Others       |     0.000 |      150 |       --- |             --- |
+| Signals        |     0.003 |     1891 |       --- |             --- |
+| Block RAM      |     0.002 |       20 |       135 |           14.81 |
 | MMCM           |     0.123 |        1 |         6 |           16.67 |
 | I/O            |    <0.001 |       33 |       210 |           15.71 |
 | Static Power   |     0.098 |          |           |                 |
-| Total          |     0.239 |          |           |                 |
+| Total          |     0.237 |          |           |                 |
 +----------------+-----------+----------+-----------+-----------------+
 
 
@@ -74,7 +74,7 @@ Table of Contents
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
 | Source    | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
-| Vccint    |       1.000 |     0.033 |       0.017 |      0.016 |       NA    | Unspecified | NA         |
+| Vccint    |       1.000 |     0.031 |       0.015 |      0.016 |       NA    | Unspecified | NA         |
 | Vccaux    |       1.800 |     0.086 |       0.068 |      0.018 |       NA    | Unspecified | NA         |
 | Vcco33    |       3.300 |     0.004 |       0.000 |      0.004 |       NA    | Unspecified | NA         |
 | Vcco25    |       2.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
@@ -145,15 +145,16 @@ Table of Contents
 +--------------------------+-----------+
 | Name                     | Power (W) |
 +--------------------------+-----------+
-| Imag_Proc_top            |     0.141 |
-|   Inst_DataFlow_Display  |     0.137 |
-|     Inst_VGA             |     0.128 |
+| Imag_Proc_top            |     0.139 |
+|   Inst_DataFlow_Display  |     0.134 |
+|     Inst_VGA             |     0.127 |
 |       Inst_BackgroundVGA |     0.002 |
 |       Inst_PxlClkGen     |     0.124 |
-|     fifo_orig            |     0.005 |
-|       U0                 |     0.005 |
-|     fifo_proc            |     0.005 |
-|       U0                 |     0.005 |
+|     fifo_orig            |     0.004 |
+|       U0                 |     0.004 |
+|     fifo_proc            |     0.003 |
+|       U0                 |     0.003 |
+|   Inst_filtre_moyenneur  |     0.001 |
 |   img_lena_8bits         |     0.002 |
 |     U0                   |     0.002 |
 |       inst_blk_mem_gen   |     0.002 |

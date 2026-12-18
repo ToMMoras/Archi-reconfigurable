@@ -1,7 +1,7 @@
 Copyright 1986-2021 Xilinx, Inc. All Rights Reserved.
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2021.2 (win64) Build 3367213 Tue Oct 19 02:48:09 MDT 2021
-| Date         : Wed Dec 16 16:08:15 2026
+| Date         : Fri Dec 18 16:27:11 2026
 | Host         : PT-PC-E0234W running 64-bit major release  (build 9200)
 | Command      : report_methodology -file Imag_Proc_top_methodology_drc_routed.rpt -pb Imag_Proc_top_methodology_drc_routed.pb -rpx Imag_Proc_top_methodology_drc_routed.rpx
 | Design       : Imag_Proc_top
@@ -35,12 +35,12 @@ Table of Contents
 -----------------
 TIMING-16#1 Warning
 Large setup violation  
-There is a large setup violation of -1.555 ns between data_fifo_orig_ready_reg_replica/C (clocked by clk_i) and Inst_DataFlow_Display/Inst_VGA/data_fifo_proc_ready_reg1_reg/D (clocked by pxl_clk_O). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+There is a large setup violation of -1.448 ns between data_fifo_orig_ready_reg_replica/C (clocked by clk_i) and Inst_DataFlow_Display/Inst_VGA/data_fifo_proc_ready_reg1_reg/D (clocked by pxl_clk_O). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
 Related violations: <none>
 
 TIMING-16#2 Warning
 Large setup violation  
-There is a large setup violation of -1.588 ns between Inst_DataFlow_Display/fifo_orig/U0/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/ram_empty_i_reg/C (clocked by pxl_clk_O) and fifo_empty_orig_reg1_reg/D (clocked by clk_i). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
+There is a large setup violation of -1.628 ns between Inst_DataFlow_Display/fifo_orig/U0/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gras.rsts/ram_empty_i_reg/C (clocked by pxl_clk_O) and fifo_empty_orig_reg1_reg/D (clocked by clk_i). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
 Related violations: <none>
 
 TIMING-18#1 Warning

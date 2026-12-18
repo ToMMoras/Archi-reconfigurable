@@ -71,6 +71,7 @@ proc create_report { reportName command } {
 }
 OPTRACE "synth_1" START { ROLLUP_AUTO }
 set_param chipscope.maxJobs 5
+set_param xicom.use_bs_reader 1
 OPTRACE "Creating in-memory project" START { }
 create_project -in_memory -part xc7a100tcsg324-1
 
@@ -87,21 +88,22 @@ set_property ip_output_repo c:/Users/tm153597/Projet/Archi-reconfigurable/carte/
 set_property ip_cache_permissions {read write} [current_project]
 OPTRACE "Creating in-memory project" END { }
 OPTRACE "Adding files" START { }
-add_files c:/Users/tm153597/Projet/Archi-reconfigurable/carte/lena_8btis.coe
+add_files C:/Users/tm153597/Projet/Archi-reconfigurable/carte/lena_8btis.coe
 read_vhdl -library xil_defaultlib {
   C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/BackgroundVGA.vhd
   C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/DataFlow_Display.vhd
   C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/MyPicDisplayRomBRAM.vhd
   C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/PxlClkGen.vhd
   C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/Vga_df.vhd
+  C:/Users/tm153597/Projet/Archi-reconfigurable/Projet.srcs/sources_1/new/filtre_moyenneur.vhd
   C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/Imag_proc_top.vhd
 }
-read_ip -quiet c:/Users/tm153597/Projet/Archi-reconfigurable/carte/carte.srcs/sources_1/ip/fifo_imag_9b_32K/fifo_imag_9b_32K.xci
+read_ip -quiet C:/Users/tm153597/Projet/Archi-reconfigurable/carte/carte.srcs/sources_1/ip/fifo_imag_9b_32K/fifo_imag_9b_32K.xci
 set_property used_in_implementation false [get_files -all c:/Users/tm153597/Projet/Archi-reconfigurable/carte/carte.gen/sources_1/ip/fifo_imag_9b_32K/fifo_imag_9b_32K.xdc]
 set_property used_in_implementation false [get_files -all c:/Users/tm153597/Projet/Archi-reconfigurable/carte/carte.gen/sources_1/ip/fifo_imag_9b_32K/fifo_imag_9b_32K_clocks.xdc]
 set_property used_in_implementation false [get_files -all c:/Users/tm153597/Projet/Archi-reconfigurable/carte/carte.gen/sources_1/ip/fifo_imag_9b_32K/fifo_imag_9b_32K_ooc.xdc]
 
-read_ip -quiet c:/Users/tm153597/Projet/Archi-reconfigurable/carte/carte.srcs/sources_1/ip/imgRom_pixGL8b/imgRom_pixGL8b.xci
+read_ip -quiet C:/Users/tm153597/Projet/Archi-reconfigurable/carte/carte.srcs/sources_1/ip/imgRom_pixGL8b/imgRom_pixGL8b.xci
 set_property used_in_implementation false [get_files -all c:/Users/tm153597/Projet/Archi-reconfigurable/carte/carte.gen/sources_1/ip/imgRom_pixGL8b/imgRom_pixGL8b_ooc.xdc]
 
 OPTRACE "Adding files" END { }
@@ -117,6 +119,8 @@ read_xdc C:/Users/tm153597/Projet/Archi-reconfigurable/carte/imag_proc_DDR.xdc
 set_property used_in_implementation false [get_files C:/Users/tm153597/Projet/Archi-reconfigurable/carte/imag_proc_DDR.xdc]
 
 set_param ips.enableIPCacheLiteLoad 1
+
+read_checkpoint -auto_incremental -incremental C:/Users/tm153597/Projet/Archi-reconfigurable/carte/carte.srcs/utils_1/imports/synth_1/Imag_Proc_top.dcp
 close [open __synthesis_is_running__ w]
 
 OPTRACE "synth_design" START { }

@@ -1,0 +1,14 @@
+0.7
+2020.2
+Oct 19 2021
+03:16:22
+C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/BackgroundVGA.vhd,1797432674,vhdl,,,,backgroundvga,,,,,,,,
+C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/DataFlow_Display.vhd,1797432674,vhdl,,,,dataflow_display,,,,,,,,
+C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/Imag_proc_top.vhd,1797432674,vhdl,,,,imag_proc_top,,,,,,,,
+C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/MyPicDisplayRomBRAM.vhd,1797432674,vhdl,,,,mypicdisplayrombram,,,,,,,,
+C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/PxlClkGen.vhd,1797432674,vhdl,,,,pxlclkgen,,,,,,,,
+C:/Users/tm153597/Downloads/OneDrive_1_16-12-2026/Vga_df.vhd,1797432674,vhdl,,,,vga_df,,,,,,,,
+C:/Users/tm153597/Projet/Archi-reconfigurable/Projet.srcs/sources_1/new/filtre_moyenneur.vhd,1797597834,vhdl,,,,filtre_moyenneur,,,,,,,,
+C:/Users/tm153597/Projet/Archi-reconfigurable/carte/carte.gen/sources_1/ip/fifo_imag_9b_32K/sim/fifo_imag_9b_32K.v,1797433271,verilog,,,,fifo_imag_9b_32K,,,,,,,,
+C:/Users/tm153597/Projet/Archi-reconfigurable/carte/carte.gen/sources_1/ip/imgRom_pixGL8b/sim/imgRom_pixGL8b.v,1797433490,verilog,,C:/Users/tm153597/Projet/Archi-reconfigurable/carte/carte.gen/sources_1/ip/fifo_imag_9b_32K/sim/fifo_imag_9b_32K.v,,imgRom_pixGL8b,,,,,,,,
+C:/Users/tm153597/Projet/Archi-reconfigurable/carte/carte.sim/sim_1/behav/xsim/glbl.v,1634335545,verilog,,,,glbl,,,,,,,,

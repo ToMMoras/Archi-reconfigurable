@@ -123,6 +123,7 @@ set ACTIVE_STEP init_design
 set rc [catch {
   create_msg_db init_design.pb
   set_param chipscope.maxJobs 5
+  set_param xicom.use_bs_reader 1
 OPTRACE "create in-memory project" START { }
   create_project -in_memory -part xc7a100tcsg324-1
   set_property design_mode GateLvl [current_fileset]
@@ -137,8 +138,8 @@ OPTRACE "set parameters" START { }
 OPTRACE "set parameters" END { }
 OPTRACE "add files" START { }
   add_files -quiet C:/Users/tm153597/Projet/Archi-reconfigurable/carte/carte.runs/synth_1/Imag_Proc_top.dcp
-  read_ip -quiet c:/Users/tm153597/Projet/Archi-reconfigurable/carte/carte.srcs/sources_1/ip/fifo_imag_9b_32K/fifo_imag_9b_32K.xci
-  read_ip -quiet c:/Users/tm153597/Projet/Archi-reconfigurable/carte/carte.srcs/sources_1/ip/imgRom_pixGL8b/imgRom_pixGL8b.xci
+  read_ip -quiet C:/Users/tm153597/Projet/Archi-reconfigurable/carte/carte.srcs/sources_1/ip/fifo_imag_9b_32K/fifo_imag_9b_32K.xci
+  read_ip -quiet C:/Users/tm153597/Projet/Archi-reconfigurable/carte/carte.srcs/sources_1/ip/imgRom_pixGL8b/imgRom_pixGL8b.xci
 OPTRACE "read constraints: implementation" START { }
   read_xdc C:/Users/tm153597/Projet/Archi-reconfigurable/carte/imag_proc_DDR.xdc
 OPTRACE "read constraints: implementation" END { }

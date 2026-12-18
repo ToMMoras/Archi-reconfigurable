@@ -1,0 +1,6 @@
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/tm153597/Projet/Archi-reconfigurable/carte/carte.gen/sources_1/ip/imgRom_pixGL8b/sim/imgRom_pixGL8b.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module imgRom_pixGL8b
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/tm153597/Projet/Archi-reconfigurable/carte/carte.gen/sources_1/ip/fifo_imag_9b_32K/sim/fifo_imag_9b_32K.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module fifo_imag_9b_32K
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/Users/tm153597/Projet/Archi-reconfigurable/carte/carte.sim/sim_1/behav/xsim/glbl.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module glbl

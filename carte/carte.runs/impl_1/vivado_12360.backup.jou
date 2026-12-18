@@ -1,0 +1,13 @@
+#-----------------------------------------------------------
+# Vivado v2021.2 (64-bit)
+# SW Build 3367213 on Tue Oct 19 02:48:09 MDT 2021
+# IP Build 3369179 on Thu Oct 21 08:25:16 MDT 2021
+# Start of session at: Fri Dec 18 13:57:35 2026
+# Process ID: 12360
+# Current directory: C:/Users/tm153597/Projet/Archi-reconfigurable/carte/carte.runs/impl_1
+# Command line: vivado.exe -log filtre_moyenneur.vdi -applog -product Vivado -messageDb vivado.pb -mode batch -source filtre_moyenneur.tcl -notrace
+# Log file: C:/Users/tm153597/Projet/Archi-reconfigurable/carte/carte.runs/impl_1/filtre_moyenneur.vdi
+# Journal file: C:/Users/tm153597/Projet/Archi-reconfigurable/carte/carte.runs/impl_1\vivado.jou
+# Running On: PT-PC-E0234W, OS: Windows, CPU Frequency: 2381 MHz, CPU Physical cores: 20, Host memory: 33775 MB
+#-----------------------------------------------------------
+source filtre_moyenneur.tcl -notrace

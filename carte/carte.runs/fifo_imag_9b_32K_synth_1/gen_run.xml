@@ -1,14 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <GenRun Id="fifo_imag_9b_32K_synth_1" LaunchPart="xc7a100tcsg324-1" LaunchTime="1797433273">
   <File Type="PA-TCL" Name="fifo_imag_9b_32K.tcl"/>
-  <File Type="RDS-PROPCONSTRS" Name="fifo_imag_9b_32K_drc_synth.rpt"/>
   <File Type="REPORTS-TCL" Name="fifo_imag_9b_32K_reports.tcl"/>
   <File Type="RDS-RDS" Name="fifo_imag_9b_32K.vds"/>
   <File Type="RDS-UTIL" Name="fifo_imag_9b_32K_utilization_synth.rpt"/>
   <File Type="RDS-UTIL-PB" Name="fifo_imag_9b_32K_utilization_synth.pb"/>
   <File Type="RDS-DCP" Name="fifo_imag_9b_32K.dcp"/>
-  <File Type="VDS-TIMINGSUMMARY" Name="fifo_imag_9b_32K_timing_summary_synth.rpt"/>
-  <File Type="VDS-TIMING-PB" Name="fifo_imag_9b_32K_timing_summary_synth.pb"/>
   <FileSet Name="sources" Type="BlockSrcs" RelSrcDir="$PSRCDIR/fifo_imag_9b_32K">
     <File Path="$PSRCDIR/sources_1/ip/fifo_imag_9b_32K/fifo_imag_9b_32K.xci">
       <FileInfo>
@@ -42,9 +39,7 @@
     </Config>
   </FileSet>
   <Strategy Version="1" Minor="2">
-    <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2021">
-      <Desc>Vivado Synthesis Defaults</Desc>
-    </StratHandle>
+    <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2021"/>
     <Step Id="synth_design"/>
   </Strategy>
 </GenRun>
