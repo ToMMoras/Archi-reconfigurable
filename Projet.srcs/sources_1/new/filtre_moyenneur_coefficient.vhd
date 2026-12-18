@@ -18,13 +18,14 @@
 -- 
 ----------------------------------------------------------------------------------
 
-
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 
 -- Uncomment the following library declaration if using
 -- arithmetic functions with Signed or Unsigned values
 use IEEE.NUMERIC_STD.ALL;
+use IEEE.STD_LOGIC_arith.ALL;
+use IEEE.std_logic_unsigned.ALL;
 
 -- Uncomment the following library declaration if instantiating
 -- any Xilinx leaf cells in this code.
@@ -36,177 +37,174 @@ entity filtre_moyenneur_coefficient is
     Port (
         clk : in  STD_LOGIC;
         reset : in  STD_LOGIC;
-        en : in  STD_LOGIC;
+        start : in  STD_LOGIC;
 
         pixel_in : in STD_LOGIC_VECTOR(7 downto 0);
-
-        pixel_out : out STD_LOGIC_VECTOR(7 downto 0);
 
         coefficient_0 : in std_logic_vector (3 downto 0);
         coefficient_1 : in std_logic_vector (3 downto 0);
         coefficient_2 : in std_logic_vector (3 downto 0);
         coefficient_3 : in std_logic_vector (3 downto 0);
 
-        valid_out : out std_logic
+        moyenne_s : out std_logic_vector (7 downto 0);
+        result_av : out std_logic
     );
 
 end filtre_moyenneur_coefficient;
 
 architecture behavorial of filtre_moyenneur_coefficient is
 
-    constant taille_pixel : integer := 7;
-    constant taille_apres_multiplieur : integer := 11;
-    constant taille_apres_premiere_somme : integer := 12;
-    constant taille_apres_deuxieme_somme : integer := 13;
+    signal p0_s, p1_s, p2_s, p3_s : STD_LOGIC_VECTOR(7 downto 0);
 
-    type etat_type is (ATTENTE, REMPLISSAGE, CALCUL_0, CALCUL_1, CALCUL_2, SORTIE, DECALAGE, FIN);
+    signal p0_xs : std_logic_vector(11 downto 0);
+    signal p1_xs : std_logic_vector(11 downto 0);
+    signal p2_xs : std_logic_vector(11 downto 0);
+    signal p3_xs : std_logic_vector(11 downto 0);
+    
+    signal temp1_1 : std_logic_vector(12 downto 0);
+    signal temp1_2 : std_logic_vector(12 downto 0);
+    signal temp2_1 : std_logic_vector(13 downto 0);
+    
+    signal somme_coeff_s : std_logic_vector(5 downto 0);
+    
+    signal resultat_division_s : std_logic_vector(13 downto 0);
+    
+    signal compteur_s : integer range 0 to 3;
+    signal compteur_pipeline_s : integer range 0 to 2;
 
-    signal etat_s : etat_type := ATTENTE;
+    type LISTE_ETAT is (ETAT1, ETAT2, ETAT3, ETAT4, ETAT5);
 
-    signal p0_s, p1_s, p2_s, p3_s : STD_LOGIC_VECTOR(taille_pixel downto 0) := (others => '0');
-
-    signal compteur_s : integer range 0 to 4 := 0;
-
-    signal compteur_fenetre_s : integer range 0 to 16381 := 0;
-
-    signal s1_s : unsigned(taille_apres_premiere_somme downto 0);
-    signal s2_s : unsigned(taille_apres_premiere_somme downto 0);
-    signal s3_s : unsigned(taille_apres_deuxieme_somme downto 0);
-
-    signal pixel_resultat_s : STD_LOGIC_VECTOR(taille_pixel downto 0) := (others => '0');
-    signal valid_s : STD_LOGIC := '0';
-
-    signal p0_xs : unsigned(taille_apres_multiplieur downto 0);
-    signal p1_xs : unsigned(taille_apres_multiplieur downto 0);
-    signal p2_xs : unsigned(taille_apres_multiplieur downto 0);
-    signal p3_xs : unsigned(taille_apres_multiplieur downto 0);
+    signal ETATG : LISTE_ETAT;
 
 begin
 
-    process(clk)
+    p0_xs <= p0_s * coefficient_0;
+    p1_xs <= p1_s * coefficient_1;
+    p2_xs <= p2_s * coefficient_2;
+    p3_xs <= p3_s * coefficient_3;
+
+    somme_coeff_s <= coefficient_0 + coefficient_1 + coefficient_2 + coefficient_3;
+    
+    process(clk, reset)
     begin
-        if rising_edge(clk) then
 
-            if reset = '1' then
+        if reset = '1' then
 
-                etat_s <= ATTENTE;
-                compteur_s <= 0;
-                compteur_fenetre_s <= 0;
+            p0_s <= (others => '0');
+            p1_s <= (others => '0');
+            p2_s <= (others => '0');
+            p3_s <= (others => '0');
 
-                p0_s <= (others => '0');
-                p1_s <= (others => '0');
-                p2_s <= (others => '0');
-                p3_s <= (others => '0');
+            temp1_1 <= (others => '0');
+            temp1_2 <= (others => '0');
+            temp2_1 <= (others => '0');
 
-                s1_s <= (others => '0');
-                s2_s <= (others => '0');
-                s3_s <= (others => '0');
+        elsif rising_edge(clk) then
 
-                pixel_resultat_s <= (others => '0');
-                valid_s <= '0';
-
-            else
-
-                valid_s <= '0';
-
-                case etat_s is
-
-                    when ATTENTE =>
-                        if en = '1' then
-                            compteur_s <= 0;
-                            compteur_fenetre_s <= 0;
-                            etat_s <= REMPLISSAGE;
-                        end if;
-
-                    when REMPLISSAGE =>
-                        if en = '1' then
-
-                            case compteur_s is
-
-                                when 0 =>
-                                    p0_s <= pixel_in;
-                                    compteur_s <= 1;
-
-                                when 1 =>
-                                    p1_s <= pixel_in;
-                                    compteur_s <= 2;
-
-                                when 2 =>
-                                    p2_s <= pixel_in;
-                                    compteur_s <= 3;
-
-                                when 3 =>
-                                    p3_s <= pixel_in;
-                                    compteur_s <= 4;
-                                    etat_s <= CALCUL_0;
-
-                                when others =>
-                                    null;
-
-                            end case;
-                        end if;
-
-                    when CALCUL_0 =>
-
-                        p0_xs <= resize(unsigned(p0_s) * unsigned(coefficient_0), p0_xs'length);
-                        p1_xs <= resize(unsigned(p1_s) * unsigned(coefficient_1), p1_xs'length);
-                        p2_xs <= resize(unsigned(p2_s) * unsigned(coefficient_2), p2_xs'length);
-                        p3_xs <= resize(unsigned(p3_s) * unsigned(coefficient_3), p3_xs'length);
-
-                        etat_s <= CALCUL_1;
-
-                    -- Modifier la suite !! fin de séance ici, pour la suite, dans les sommes suivantes ne pas prendre p0_s mais bien p0_xs !!
-
-                    when CALCUL_1 =>
-
-                        s1_s <= resize((p0_xs), s1_s'length) + resize((p1_xs), s1_s'length );
-
-                        s2_s <= resize((p2_xs), s2_s'length) + resize((p3_xs), s2_s'length);
-
-                        etat_s <= CALCUL_2;
-
-                    when CALCUL_2 =>
-
-                        s3_s <= resize(s1_s, s3_s'length)+ resize(s2_s, s3_s'length );
-
-                        etat_s <= SORTIE;
-
-                    when SORTIE =>
-
-                        pixel_resultat_s <= STD_LOGIC_VECTOR(s3_s(9 downto 2));
-                        valid_s <= '1';
-
-                        compteur_fenetre_s <= compteur_fenetre_s + 1;
-
-                        if compteur_fenetre_s = 16380 then
-                            etat_s <= FIN;
-                        else
-                            etat_s <= DECALAGE;
-                        end if;
-
-                    when DECALAGE =>
-
-                        if en = '1' then
-
-                            p0_s <= p1_s;
-                            p1_s <= p2_s;
-                            p2_s <= p3_s;
-                            p3_s <= pixel_in;
-
-                            etat_s <= CALCUL_0;
-
-                        end if;
-
-                    when FIN =>
-                        null;
-
-                end case;
-
+            if start = '1' then
+                p3_s <= p2_s;
+                p2_s <= p1_s;
+                p1_s <= p0_s;
+                p0_s <= pixel_in;
             end if;
+
+            temp1_1 <= p0_xs + p1_xs;
+            temp1_2 <= p2_xs + p3_xs;
+
+            temp2_1 <= temp1_1 + temp1_2;
+
         end if;
     end process;
 
-    pixel_out <= pixel_resultat_s;
-    valid_out <= valid_s;
+    process(temp2_1, somme_coeff_s)
+    begin
 
-end behavorial;
+        if somme_coeff_s /= 0 then
+            resultat_division_s <= temp2_1 / somme_coeff_s;
+        else
+            resultat_division_s <= (others => '0');
+        end if;
+
+    end process;
+
+    moyenne_s <= std_logic_vector(resultat_division_s, 8);
+
+    connection : process(clk, reset)
+    begin
+
+        if reset = '1' then
+
+            ETATG <= ETAT1;
+            compteur_s <= 0;
+            compteur_pipeline_s <= 0;
+            result_av <= '0';
+
+        elsif rising_edge(clk) then
+
+            case ETATG is
+
+                when ETAT1 =>
+
+                    result_av <= '0';
+                    compteur_s <= 0;
+                    compteur_pipeline_s <= 0;
+
+                    if start = '1' then
+                        compteur_s <= 1;
+                        ETATG <= ETAT2;
+                    else
+                        ETATG <= ETAT1;
+                    end if;
+
+
+                when ETAT2 =>
+
+                    result_av <= '0';
+
+                    if start = '1' then
+                        if compteur_s < 3 then
+                            compteur_s <= compteur_s + 1;
+
+                        else
+                            compteur_s <= 0;
+                            compteur_pipeline_s <= 0;
+                            ETATG <= ETAT3;
+                         end if;
+                    end if;
+
+                when ETAT3 =>
+
+                    result_av <= '0';
+                    if compteur_pipeline_s < 1 then
+                        compteur_pipeline_s <= compteur_pipeline_s + 1;
+                    else
+                        compteur_pipeline_s <= 0;
+                        result_av <= '1';
+                        ETATG <= ETAT4;
+                   end if;
+
+                when ETAT4 =>
+                    if start = '1' then
+                        result_av <= '1';
+                        ETATG <= ETAT4;
+                    else
+                        result_av <= '0';
+                       ETATG <= ETAT5;
+                    end if;
+
+                when ETAT5 =>
+
+                    result_av <= '0';
+                    compteur_s <= 0;
+                    compteur_pipeline_s <= 0;
+                    ETATG <= ETAT1;
+
+                when others =>
+
+                    ETATG <= ETAT1;
+                    result_av <= '0';
+
+            end case;
+        end if;
+    end process;
+end architecture behavorial;
